@@ -2,37 +2,35 @@
 layout: default
 ---
 
-<div class="flex-content">
-  <section class="experience section-padding">
-    <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign read_minutes = words | divided_by: 200 | plus: 1 -%}
 
-      <header class="post-header">
-        <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-        <time datetime="utc-3">{{today.date}}</time>
-        <p class="post-meta">
-          <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-            {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-            {{ page.date | date: date_format }}
-          </time>
-          {%- if page.author -%}
-          • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card"
-              itemprop="name">{{ page.author }}</span></span>
-          {%- endif -%}
-          <a class="libutton" href="{{ site.url }}/es/clases/{{ page.materia | slugify }}" target="_blank">Volver a
-            Sección</a>
-        </p>
-      </header>
+<div class="lesson-shell">
+  <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
-      <div class="post-content e-content" itemprop="articleBody">
-        {{ content }}
-      </div>
+    <header class="lesson-header">
+      <p class="page-kicker">{{ page.materia | default: "Clases" }} · Material de clase</p>
+      <h1 class="post-title lesson-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
 
-      {%- if site.disqus.shortname -%}
-      {%- include disqus_comments.html -%}
-      {%- endif -%}
+      <p class="lesson-meta">
+        <span>{{ read_minutes }} min de lectura</span>
+        <span aria-hidden="true">·</span>
+        <a href="{{ site.url }}/es/clases/{{ page.materia | slugify }}">
+          Volver a {{ page.materia | default: "las clases" }}
+        </a>
+      </p>
+    </header>
 
-      <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
-    </article>
-  </section>
+    <div class="post-content prose e-content" itemprop="articleBody">
+      {{ content }}
+    </div>
 
+    <footer class="lesson-footer">
+      <a class="btn-ghost" href="{{ site.url }}/es/clases/{{ page.materia | slugify }}">
+        <i class="fas fa-arrow-left" aria-hidden="true"></i> Volver a la sección
+      </a>
+    </footer>
+
+    <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+  </article>
 </div>

@@ -4,27 +4,24 @@ title: Blog
 slug: blog
 lang: es
 ---
-<div class="flex-content">
-  <section class="experience section-padding">
-    <h3 class="post-list-heading experience-title">{{ page.list_title | default: "Posts" }}</h3>
 
-    {%- for post in site.posts -%}
-    {%- if post.languaje == 'spanish' -%}
-    <div class="card-b">
-      <a class="post-link" href="{{ post.url | relative_url }}">
-        <img class="card-b-img" src="{{ site.url }}/{{ post.image }}" alt="{{ post.image-alt }}">
-        <div class="card-b-details">
-          <h3 class="card-b-title">{{ post.title | escape }}</h3>
-      </a>
-      <p class="card-b-details-date">{{ post.date | date: "%B %d, %Y" }}</p>
-      <p>{{ post.excerpt | strip_html | truncatewords: 30}}</p>
-      <a href="{{ post.url }}" class="read-more-btn">Seguir leyendo...</a>
+<div class="page-shell">
+  <header class="page-hero page-hero-row">
+    <div>
+      <p class="page-kicker">Blog</p>
+      <h1 class="page-title">{{ page.list_title | default: "Artículos" }}</h1>
+      <p class="page-lead">Apuntes sobre desarrollo backend, arquitectura de software, Docker y docencia.</p>
     </div>
-</div>
-{%- endif -%}
+    <a class="btn-ghost" href="{{ '/feed.xml' | relative_url }}">
+      <i class="fas fa-rss" aria-hidden="true"></i> RSS
+    </a>
+  </header>
 
-{%- endfor -%}
-</section>
-
-{%- include profile.html -%}
+  <div class="post-grid">
+    {%- for post in site.posts -%}
+      {%- if post.languaje == 'spanish' -%}
+        {%- include post-card.html post=post lang="es" -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
 </div>

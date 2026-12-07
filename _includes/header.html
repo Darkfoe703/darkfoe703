@@ -1,36 +1,50 @@
+{%- assign handle = page.lang -%}
+{%- case handle -%}
+{%- when "es" -%}
 <header>
-  {% assign handle = page.lang %}
-  {% case handle %}
-  {% when "es" %}
   <div class="sidebar bar-block card sidebar-init sidebar-hide animate-right" id="mySidebar">
-    <button id="cbutton" class="bar-item button large" alt="Cerrar menú" title="Cerrar menú" accesskey="x">Cerrar <i
-        class="far fa-times-circle"></i></button>
-    <a href="{{ site.url }}/es/" id="btHome" class="bar-item button" title="Inicio"><i class="fas fa-user"></i>
+    <button id="cbutton" class="bar-item button large" title="Cerrar menú" aria-label="Cerrar menú" accesskey="x">Cerrar <i
+        class="far fa-times-circle" aria-hidden="true"></i></button>
+    <a href="{{ site.url }}/es/" id="btHome" class="bar-item button" title="Inicio"><i class="fas fa-user" aria-hidden="true"></i>
       Inicio</a>
-    <!-- <a href="{{ site.url }}/es/portfolio" id="btPortfolio" class="bar-item button" title="Portfolio"><i class="fas fa-suitcase"></i> Portfolio</a> -->
-    <a href="{{ site.url }}/es/blog" id="btBlog" class="bar-item button" title="Blog"><i class="fas fa-terminal"></i>
+    <a href="{{ site.url }}/es/blog" id="btBlog" class="bar-item button" title="Blog"><i class="fas fa-terminal" aria-hidden="true"></i>
       Blog</a>
     <a href="{{ site.url }}/es/clases" id="btClases" class="bar-item button" title="Clases"><i
-        class="fas fa-graduation-cap"></i> Clases</a>
-    <!-- <a href="{{ site.url }}/es/contact" id="btContact" class="bar-item button" title="Contacto"><i class="fas fa-phone-alt"></i> Contacto</a> -->
-    <a href="{{ site.url }}/{{ page.slug }}" class="bar-item button"
-      title="Ver en Ingles">{{site.data.navigation.languages[0].icon}} English</a>
+        class="fas fa-graduation-cap" aria-hidden="true"></i> Clases</a>
+    {%- if page.related -%}
+    <a href="{{ page.related | relative_url }}" class="bar-item button" title="Ver en inglés">
+      {{- site.data.navigation.languages[0].icon }} English</a>
+    {%- elsif page.collection == 'posts' or page.url contains '/es/clases' -%}
+    {%- else -%}
+    <a href="{{ site.url }}/{{ page.slug }}" class="bar-item button" title="Ver en inglés">
+      {{- site.data.navigation.languages[0].icon }} English</a>
+    {%- endif -%}
   </div>
-  {% else %}
-  <div class="sidebar bar-block card sidebar-init sidebar-hide animate-right" id="mySidebar">
-    <button id="cbutton" class="bar-item button large" alt="Close menu" title="Close menu" accesskey="x">Close <i
-        class="far fa-times-circle"></i></button>
-    <a href="{{ site.url }}/" id="btHome" class="bar-item button" title="Home"><i class="fas fa-user"></i> Home</a>
-    <!-- <a href="{{ site.url }}/portfolio" id="btPortfolio" class="bar-item button" title="Portfolio"><i class="fas fa-suitcase"></i> Portfolio</a> -->
-    <a href="{{ site.url }}/blog" id="btBlog" class="bar-item button" title="Blog"><i class="fas fa-terminal"></i>
-      Blog</a>
-    <!-- <a href="{{ site.url }}/contact" id="btContact" class="bar-item button" title="Contact"><i class="fas fa-phone-alt"></i> Contact</a> -->
-    <a href="{{ site.url }}/es/{{ page.slug }}" class="bar-item button"
-      title="Read in Spanish">{{site.data.navigation.languages[1].icon}} Español</a>
-  </div>
-  {% endcase %}
   <div class="burguer-bar">
-    <button id="bbutton" class="button xlarge" alt="menu bars" role="menu" title="Menu" aria-label="menu"
-      accesskey="z"><i class="fas fa-bars"></i></button>
+    <button id="bbutton" class="button xlarge" role="menu" title="Menú" aria-label="Abrir menú"
+      accesskey="z"><i class="fas fa-bars" aria-hidden="true"></i></button>
   </div>
 </header>
+{%- else -%}
+<header>
+  <div class="sidebar bar-block card sidebar-init sidebar-hide animate-right" id="mySidebar">
+    <button id="cbutton" class="bar-item button large" title="Close menu" aria-label="Close menu" accesskey="x">Close <i
+        class="far fa-times-circle" aria-hidden="true"></i></button>
+    <a href="{{ site.url }}/" id="btHome" class="bar-item button" title="Home"><i class="fas fa-user" aria-hidden="true"></i> Home</a>
+    <a href="{{ site.url }}/blog" id="btBlog" class="bar-item button" title="Blog"><i class="fas fa-terminal" aria-hidden="true"></i>
+      Blog</a>
+    {%- if page.related -%}
+    <a href="{{ page.related | relative_url }}" class="bar-item button" title="Read in Spanish">
+      {{- site.data.navigation.languages[1].icon }} Español</a>
+    {%- elsif page.collection == 'posts' -%}
+    {%- else -%}
+    <a href="{{ site.url }}/es/{{ page.slug }}" class="bar-item button" title="Read in Spanish">
+      {{- site.data.navigation.languages[1].icon }} Español</a>
+    {%- endif -%}
+  </div>
+  <div class="burguer-bar">
+    <button id="bbutton" class="button xlarge" role="menu" title="Menu" aria-label="Open menu"
+      accesskey="z"><i class="fas fa-bars" aria-hidden="true"></i></button>
+  </div>
+</header>
+{%- endcase -%}

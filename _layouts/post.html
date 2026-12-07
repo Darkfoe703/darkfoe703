@@ -2,38 +2,82 @@
 layout: default
 ---
 
-<div class="flex-content">
-  <section class="experience section-padding">
-    <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+{%- assign es = false -%}
+{%- if page.lang == 'es' -%}{%- assign es = true -%}{%- endif -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign read_minutes = words | divided_by: 200 | plus: 1 -%}
+{%- assign tags = page.categories | join: " " | split: " " -%}
 
-      <header class="post-header">
-        <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-        <time datetime="utc-3">{{today.date}}</time>
-        <p class="post-meta">
-          <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-            {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-            {{ page.date | date: date_format }}
-          </time>
-          {%- if page.author -%}
-            • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
+<div class="article-shell">
+  <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+    <header class="article-header">
+      <p class="page-kicker">Blog{%- if tags.size > 0 %} · {{ tags[0] }}{% endif -%}</p>
+      <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
+
+      <div class="article-meta">
+        <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
+          {%- if es -%}
+            {{ page.date | date: "%d/%m/%Y" }}
+          {%- else -%}
+            {{ page.date | date: "%b %-d, %Y" }}
           {%- endif -%}
-          <a class="libutton"
-            href="https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=marco-romero-at"
-            target="_blank">Follow on LinkedIn</a> 
-        </p>
-      </header>
-
-      <div class="post-content e-content" itemprop="articleBody">
-        {{ content }}
+        </time>
+        <span aria-hidden="true">·</span>
+        <span itemprop="author" itemscope itemtype="http://schema.org/Person">
+          <span class="p-author h-card" itemprop="name">{{ page.author | default: site.author }}</span>
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>
+          {%- if es -%}{{ read_minutes }} min de lectura{%- else -%}{{ read_minutes }} min read{%- endif -%}
+        </span>
       </div>
 
-      {%- if site.disqus.shortname -%}
-        {%- include disqus_comments.html -%}
+      {%- if tags.size > 0 -%}
+      <div class="post-tags">
+        {%- for tag in tags -%}
+        <span>{{ tag }}</span>
+        {%- endfor -%}
+      </div>
       {%- endif -%}
-      
-      <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
-    </article>
-  </section>
+    </header>
 
-{%- include profile.html -%}
+    <div class="post-content prose e-content" itemprop="articleBody">
+      {{ content }}
+    </div>
+
+    <footer class="article-footer">
+      <div class="article-actions">
+        <a class="btn-ghost" href="{% if es %}{{ '/es/blog' | relative_url }}{% else %}{{ '/blog' | relative_url }}{% endif %}">
+          <i class="fas fa-arrow-left" aria-hidden="true"></i>
+          {%- if es %} Volver al blog{% else %} Back to blog{% endif -%}
+        </a>
+        {%- if page.related -%}
+        <a class="btn-ghost" href="{{ page.related | relative_url }}">
+          <i class="fas fa-language" aria-hidden="true"></i>
+          {%- if es %} Leer en inglés{% else %} Read in Spanish{% endif -%}
+        </a>
+        {%- endif -%}
+      </div>
+
+      <aside class="author-card">
+        <img src="{{ '/assets/images/perfil01.webp' | relative_url }}" alt="Marco Romero" width="62" height="62" loading="lazy">
+        <div class="author-card-body">
+          <strong>Marco Romero</strong>
+          <p>
+            {%- if es -%}
+              Desarrollador backend y docente. Escribo sobre Python, APIs, arquitectura y enseñanza de programación.
+            {%- else -%}
+              Backend developer and teacher. I write about Python, APIs, architecture and teaching programming.
+            {%- endif -%}
+          </p>
+        </div>
+        <a class="btn-ghost" href="{% if es %}{{ '/es/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">
+          {%- if es %} Sobre mí{% else %} About me{% endif -%}
+        </a>
+      </aside>
+    </footer>
+
+    <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+  </article>
 </div>
