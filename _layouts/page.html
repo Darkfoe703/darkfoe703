@@ -1,14 +1,20 @@
 ---
-layout: post
+layout: default
 ---
-<article class="post">
 
-  <header class="post-header">
-    <h1 class="post-title">{{ page.title | escape }}</h1>
-  </header>
+<div class="article-shell">
+  <article class="post">
+    <header class="article-header">
+      {%- if page.lang == 'es' -%}
+      <p class="page-kicker">Página</p>
+      {%- else -%}
+      <p class="page-kicker">Page</p>
+      {%- endif -%}
+      <h1 class="post-title">{{ page.title | escape }}</h1>
+    </header>
 
-  <div class="post-content">
-    {{ content }}
-  </div>
-
-</article>
+    <div class="post-content prose">
+      {{ content }}
+    </div>
+  </article>
+</div>

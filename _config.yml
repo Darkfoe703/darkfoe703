@@ -92,8 +92,6 @@ exclude:
 #   - vendor/gems/
 #   - vendor/ruby/
 
-page_excerpts: true
-
 markdown: kramdown
 kramdown:
   syntax_highlighter: rouge

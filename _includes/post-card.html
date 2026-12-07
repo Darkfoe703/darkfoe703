@@ -1,0 +1,56 @@
+{%- comment -%}
+  Tarjeta reutilizable para los listados de blog.
+  Uso: {% include post-card.html post=post lang=page.lang %}
+{%- endcomment -%}
+{%- assign card_lang = include.lang | default: page.lang | default: 'en' -%}
+{%- assign post = include.post -%}
+{%- assign words = post.content | strip_html | number_of_words -%}
+{%- assign read_minutes = words | divided_by: 200 | plus: 1 -%}
+{%- assign excerpt_text = post.excerpt | strip_html | normalize_whitespace -%}
+{%- if excerpt_text == empty -%}
+  {%- assign excerpt_text = post.content | strip_html | normalize_whitespace -%}
+{%- endif -%}
+{%- assign tags = post.categories | join: " " | split: " " -%}
+
+<article class="post-card">
+  <a class="post-card-media{% unless post.image %} is-empty{% endunless %}" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {%- if post.image -%}
+    <img src="{{ post.image | relative_url }}" alt="{{ post.image-alt | default: post.title | escape }}" loading="lazy"
+      onerror="this.closest('.post-card-media').classList.add('is-empty'); this.remove();">
+    {%- endif -%}
+  </a>
+
+  <div class="post-card-body">
+    <p class="post-card-date">
+      {%- if card_lang == 'es' -%}
+        {{ post.date | date: "%d/%m/%Y" }}
+      {%- else -%}
+        {{ post.date | date: "%b %-d, %Y" }}
+      {%- endif -%}
+    </p>
+
+    <h2 class="post-card-title">
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+    </h2>
+
+    <p class="post-card-excerpt">{{ excerpt_text | truncatewords: 26 }}</p>
+
+    {%- if tags.size > 0 -%}
+    <div class="post-card-tags">
+      {%- for tag in tags limit: 3 -%}
+      <span>{{ tag }}</span>
+      {%- endfor -%}
+    </div>
+    {%- endif -%}
+
+    <div class="post-card-footer">
+      <a class="read-more-btn" href="{{ post.url | relative_url }}">
+        {%- if card_lang == 'es' -%}Leer artículo{%- else -%}Read article{%- endif -%}
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </a>
+      <span class="post-card-time">
+        {%- if card_lang == 'es' -%}{{ read_minutes }} min de lectura{%- else -%}{{ read_minutes }} min read{%- endif -%}
+      </span>
+    </div>
+  </div>
+</article>

@@ -5,27 +5,24 @@ title: Blog
 slug: blog
 lang: en
 ---
-    <div class="flex-content">
-      <section class="experience section-padding">
-          <h3 class="post-list-heading experience-title">{{ page.list_title | default: "Posts" }}</h3>
-          
-            {%- for post in site.posts -%}
-            {%- if post.languaje == 'english' -%}
-              <div class="card-b">
-                <a class="post-link" href="{{ post.url | relative_url }}">
-                  <img class="card-b-img" src="{{ site.url }}/{{ post.image }}" alt="{{ post.image-alt}}">
-                  <div class="card-b-details">
-                    <h3 class="card-b-title">{{ post.title | escape }}</h3>
-                </a>
-                <p class="card-b-details-date">{{ post.date | date: "%B %d, %Y" }}</p>
-                <p>{{ post.excerpt | strip_html | truncatewords: 30}}</p>
-                <a href="{{ post.url }}" class="read-more-btn">Read more...</a>
-              </div>
-              </div>
-            {%- endif -%}
-            
-            {%- endfor -%}
-      </section>
 
-      {%- include profile.html -%}
+<div class="page-shell">
+  <header class="page-hero page-hero-row">
+    <div>
+      <p class="page-kicker">Blog</p>
+      <h1 class="page-title">{{ page.list_title | default: "Posts" }}</h1>
+      <p class="page-lead">Notes on backend development, software architecture, Docker and teaching.</p>
     </div>
+    <a class="btn-ghost" href="{{ '/feed.xml' | relative_url }}">
+      <i class="fas fa-rss" aria-hidden="true"></i> RSS
+    </a>
+  </header>
+
+  <div class="post-grid">
+    {%- for post in site.posts -%}
+      {%- if post.languaje == 'english' -%}
+        {%- include post-card.html post=post lang="en" -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>

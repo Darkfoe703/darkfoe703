@@ -5,15 +5,44 @@ slug: clases
 title: Clases
 ---
 
-<div class="flex-content">
-    <section class="experience section-padding">
-        <h3 class="post-list-heading experience-title">{{ page.list_title | default: "Clases" }}</h3>
+{%- assign clases_dev = 0 -%}
+{%- assign clases_so = 0 -%}
+{%- for p in site.pages -%}
+  {%- if p.layout == 'clase' -%}
+    {%- if p.materia == 'Desarrollo III' -%}
+      {%- assign clases_dev = clases_dev | plus: 1 -%}
+    {%- elsif p.materia == 'Sistemas Operativos' -%}
+      {%- assign clases_so = clases_so | plus: 1 -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
 
-        <a class="button" href="{{ site.url }}/es/clases/desarrollo-iii">Desarrollo III</a>
-        <br>
-        <a class="button" href="{{ site.url }}/es/clases/sistemas-operativos">Sistemas Operativos</a>
+<div class="page-shell">
+  <header class="page-hero">
+    <p class="page-kicker">Docencia</p>
+    <h1 class="page-title">Clases</h1>
+    <p class="page-lead">Material de las materias que dicto. Cada sección reúne las clases, apuntes y ejemplos prácticos.</p>
+  </header>
 
-    </section>
+  <div class="subject-grid">
+    <a class="subject-card" href="{{ site.url }}/es/clases/desarrollo-iii">
+      <span class="subject-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+      <h2>Desarrollo III</h2>
+      <p>Programación en Python: estructuras de datos, funciones, programación orientada a objetos y primeros pasos con Flask.</p>
+      <span class="subject-meta">
+        {{ clases_dev }} clases
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </span>
+    </a>
 
-
+    <a class="subject-card" href="{{ site.url }}/es/clases/sistemas-operativos">
+      <span class="subject-icon"><i class="fas fa-microchip" aria-hidden="true"></i></span>
+      <h2>Sistemas Operativos</h2>
+      <p>Fundamentos de sistemas operativos: funciones, componentes, interfaz de usuario y administración de procesos.</p>
+      <span class="subject-meta">
+        {{ clases_so }} clases
+        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+      </span>
+    </a>
+  </div>
 </div>

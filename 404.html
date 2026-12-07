@@ -3,23 +3,16 @@ permalink: /404.html
 layout: default
 ---
 
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
+<div class="status-page">
+  <p class="page-kicker">Error 404</p>
+  <h1 class="status-code">404</h1>
+  <p class="page-lead">La página que buscás no existe o cambió de lugar. Podés volver al inicio o pasar por el blog.</p>
+  <div class="status-actions">
+    <a class="btn-ghost" href="{{ '/es/' | relative_url }}">
+      <i class="fas fa-home" aria-hidden="true"></i> Ir al inicio
+    </a>
+    <a class="btn-ghost" href="{{ '/es/blog' | relative_url }}">
+      <i class="fas fa-terminal" aria-hidden="true"></i> Ver el blog
+    </a>
+  </div>
 </div>
